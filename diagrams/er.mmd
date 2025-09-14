@@ -1,0 +1,68 @@
+erDiagram
+  USERS ||--o{ BOOKINGS : makes
+  USERS ||--o{ WAITLIST : joins
+  USERS ||--o{ NOTIFICATIONS : receives
+  EVENTS ||--o{ BOOKINGS : has
+  EVENTS ||--o{ WAITLIST : waits
+  EVENTS ||--o{ SEATS : has
+  BOOKINGS ||--o{ SEATS : reserves
+
+  USERS {
+    uuid id PK
+    text email
+    text name
+    text password_hash
+    text role
+    timestamptz created_at
+  }
+
+  EVENTS {
+    uuid id PK
+    text name
+    text description
+    text venue
+    timestamptz starts_at
+    timestamptz ends_at
+    int capacity
+    int booked_count
+    text status
+    uuid created_by FK
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  BOOKINGS {
+    uuid id PK
+    uuid user_id FK
+    uuid event_id FK
+    int quantity
+    text status
+    timestamptz created_at
+    timestamptz cancelled_at
+  }
+
+  WAITLIST {
+    uuid id PK
+    uuid event_id FK
+    uuid user_id FK
+    timestamptz created_at
+  }
+
+  SEATS {
+    uuid id PK
+    uuid event_id FK
+    text seat_number
+    bool is_booked
+    uuid booked_by FK
+    timestamptz booked_at
+  }
+
+  NOTIFICATIONS {
+    uuid id PK
+    uuid user_id FK
+    uuid event_id FK
+    text type
+    text message
+    bool is_read
+    timestamptz created_at
+  }
